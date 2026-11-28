@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   images:
-    name: ${{ matrix.language }}
+    name: ${{ matrix.language }} (${{ matrix.image }})
     runs-on: ubuntu-latest
     container: ${{ matrix.image }}
     strategy:
@@ -25,6 +25,10 @@ jobs:
             image: swift:6.0
           - language: scala
             image: sbtscala/scala-sbt:eclipse-temurin-17.0.13_11_1.10.5_3.5.2
+          - language: php
+            image: php:8.3-cli
+          - language: php
+            image: composer:2
     defaults:
       run:
         shell: bash
@@ -35,7 +39,7 @@ jobs:
           ref: v1
           path: ap-fixtures
       - name: Fetch scripts
-        run: command -v curl >/dev/null || { apt-get update -qq && apt-get install -y -qq curl; }; mkdir -p "$GITHUB_WORKSPACE/.ap" && for s in lib setup check; do curl -fsSL "https://raw.githubusercontent.com/actionplatform/ci-scripts/v1/$s.sh" -o "$GITHUB_WORKSPACE/.ap/$s.sh"; done && chmod +x "$GITHUB_WORKSPACE"/.ap/*.sh
+        run: command -v curl >/dev/null || { if command -v apk >/dev/null; then apk add --no-cache -q curl; else apt-get update -qq && apt-get install -y -qq curl; fi; }; mkdir -p "$GITHUB_WORKSPACE/.ap" && for s in lib setup check; do curl -fsSL "https://raw.githubusercontent.com/actionplatform/ci-scripts/v1/$s.sh" -o "$GITHUB_WORKSPACE/.ap/$s.sh"; done && chmod +x "$GITHUB_WORKSPACE"/.ap/*.sh
       - working-directory: ap-fixtures/tests/fixtures/${{ matrix.language }}
         run: |
           "$GITHUB_WORKSPACE/.ap/setup.sh"
