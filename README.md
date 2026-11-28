@@ -15,7 +15,7 @@ Variables Pipelines provides: `BITBUCKET_BRANCH`, `BITBUCKET_PR_DESTINATION_BRAN
 
 Tag `vX.Y.Z`; `v1` floats to the latest.
 
-Images for the languages added with ci-scripts v0.4.0 (each runs setup and check in the `Test` workflow):
+Images for the languages added with ci-scripts v0.4.0, and PHP (each runs setup and check in the `Test` workflow):
 
 | Language | Image |
 |----------|-------|
@@ -23,3 +23,4 @@ Images for the languages added with ci-scripts v0.4.0 (each runs setup and check
 | `elixir` | `elixir:1.18` |
 | `swift` | `swift:6.0` (no curl; the templates install it when missing) |
 | `scala` | `sbtscala/scala-sbt:eclipse-temurin-17.0.13_11_1.10.5_3.5.2` |
+| `php` | `composer:2` (newest PHP, 8.6) or `php:<version>-cli` for the version in `.php-version` / composer.json (setup installs Composer, git and unzip) |
