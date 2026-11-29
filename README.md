@@ -52,7 +52,7 @@ Each one runs setup and check in the `Test` workflow of this repository.
 | `python` | `python:3.14` |
 | `node` | `node:26` |
 | `go` | `golang:1.27` |
-| `php` | `composer:2` (newest PHP, 8.6) or `php:<version>-cli` for the version in `.php-version` / composer.json (setup installs Composer, git and unzip) |
+| `php` | `composer:2` (its PHP, 8.5 today) or `php:<version>-cli` for a newer version pinned in `.php-version` / composer.json (setup installs Composer, git and unzip) |
 | `java` | `maven:3-eclipse-temurin-25`; Gradle builds `gradle:9-jdk25` |
 | `kotlin` | `gradle:9-jdk25`; Maven builds `maven:3-eclipse-temurin-25` |
 | `rust` | `rust:1` |
