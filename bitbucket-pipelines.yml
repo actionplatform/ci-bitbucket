@@ -12,7 +12,7 @@ clone:
 
 definitions:
   scripts:
-    - &ap-fetch command -v curl >/dev/null || { if command -v apk >/dev/null; then apk add --no-cache -q curl; else apt-get update -qq && apt-get install -y -qq curl; fi; }; mkdir -p .ap && for s in lib setup check release conventional-commit gitflow gitflow-pr; do curl -fsSL "https://raw.githubusercontent.com/actionplatform/ci-scripts/v1/$s.sh" -o ".ap/$s.sh"; done && chmod +x .ap/*.sh
+    - &ap-fetch command -v curl >/dev/null || { if command -v apk >/dev/null; then apk add --no-cache -q curl; else apt-get update -qq && apt-get install -y -qq curl; fi; }; mkdir -p .ap && for s in lib setup check release publish conventional-commit gitflow gitflow-pr; do curl -fsSL "https://raw.githubusercontent.com/actionplatform/ci-scripts/v1/$s.sh" -o ".ap/$s.sh"; done && chmod +x .ap/*.sh
   steps:
     - step: &ap-check
         name: Check
@@ -37,6 +37,12 @@ definitions:
           - *ap-fetch
           - git remote set-url origin "https://x-token-auth:${CI_PUSH_TOKEN}@bitbucket.org/${BITBUCKET_REPO_FULL_NAME}.git"
           - AP_TAG="$BITBUCKET_TAG" AP_BRANCH="${AP_DEFAULT_BRANCH:-main}" .ap/release.sh
+    - step: &ap-publish
+        name: Publish
+        script:
+          - *ap-fetch
+          - .ap/setup.sh
+          - .ap/publish.sh
 
 pipelines:
   pull-requests:
@@ -48,3 +54,9 @@ pipelines:
   tags:
     "v*":
       - step: *ap-release
+  custom:
+    publish:
+      - variables:
+          - name: AP_VERSION
+          - name: AP_REGISTRY
+      - step: *ap-publish
