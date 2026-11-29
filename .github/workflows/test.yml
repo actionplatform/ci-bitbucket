@@ -17,6 +17,20 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - language: python
+            image: python:3.14
+          - language: node
+            image: node:26
+          - language: go
+            image: golang:1.27
+          - language: java
+            image: maven:3-eclipse-temurin-25
+          - language: kotlin
+            image: gradle:9-jdk25
+          - language: ruby
+            image: ruby:4.0
+          - language: rust
+            image: rust:1
           - language: csharp
             image: mcr.microsoft.com/dotnet/sdk:10.0
           - language: elixir
