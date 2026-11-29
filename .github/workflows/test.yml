@@ -18,13 +18,13 @@ jobs:
       matrix:
         include:
           - language: csharp
-            image: mcr.microsoft.com/dotnet/sdk:9.0
+            image: mcr.microsoft.com/dotnet/sdk:10.0
           - language: elixir
-            image: elixir:1.18
+            image: elixir:1.20
           - language: swift
-            image: swift:6.0
+            image: swift:6.4
           - language: scala
-            image: sbtscala/scala-sbt:eclipse-temurin-17.0.13_11_1.10.5_3.5.2
+            image: sbtscala/scala-sbt:eclipse-temurin-25.0.5_8_1.13.1_3.10.1
           - language: php
             image: php:8.3-cli
           - language: php
